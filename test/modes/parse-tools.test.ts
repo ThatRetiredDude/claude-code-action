@@ -249,4 +249,21 @@ describe("parseAllowedTools", () => {
       "mcp__github_comment__*",
     ]);
   });
+
+  test("parses inline --allowedTools=... and --allowed-tools=... syntax", () => {
+    expect(parseAllowedTools("--allowedTools=Bash(gh:*),Read")).toEqual([
+      "Bash(gh:*)",
+      "Read",
+    ]);
+    expect(
+      parseAllowedTools(
+        '--allowed-tools="mcp__github_inline_comment__*,Bash(make FOO=bar:*)"',
+      ),
+    ).toEqual(["mcp__github_inline_comment__*", "Bash(make FOO=bar:*)"]);
+    expect(
+      parseAllowedTools(
+        "--allowedTools=Read --allowed-tools=mcp__github__get_commit",
+      ),
+    ).toEqual(["Read", "mcp__github__get_commit"]);
+  });
 });
